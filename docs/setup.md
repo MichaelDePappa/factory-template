@@ -20,6 +20,8 @@ The example writes its own project configuration and replaces only the two uncha
 
 ## Start a project
 
+For a new GitHub repository, run `scripts/github create OWNER/REPO` in a separate trusted factory checkout with owner authorization. For other routes, review [GitHub protection](https://github.com/MichaelDePappa/factory-template/blob/main/docs/github.md) and [coding assistant shortcuts](https://github.com/MichaelDePappa/factory-template/blob/main/docs/shortcuts.md). The owner tool belongs to the upstream checkout and is outside the application upgrade inventory.
+
 In a fresh repository created from this template, select one or more [profiles](profiles.md).
 
 ```sh

@@ -4,6 +4,7 @@ Read [design principles](.agents/skills/design-principles/SKILL.md) and [project
 
 ## Start here
 
+- For authorized GitHub creation, use `scripts/github create OWNER/REPO` from a trusted factory checkout. Default to private. For an existing GitHub project, check with `scripts/github check OWNER/REPO` and run `protect` only when authorized. Report actual enforcement separately from passing CI. Never change billing or visibility to enable it.
 - For an existing repo, run `scripts/audit` and map collisions before replacing any files. Follow [setup](docs/setup.md).
 - A new project may build its first small runnable feature and test harness during setup. Fill both guides, wire all four adapters, enable the gate and demonstrate a rejected failure before shipping features.
 - Use `scripts/doctor` to check configuration and `scripts/verify.sh` to verify an app. The upstream template uses `python3 -I -B factory/ci.py`. Its own integrity check cannot certify a downstream app.

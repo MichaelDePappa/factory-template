@@ -4,5 +4,6 @@
 /.github/ @MichaelDePappa
 /factory/ @MichaelDePappa
 /scripts/ @MichaelDePappa
+/tools/ @MichaelDePappa
 /.factory* @MichaelDePappa
 /.agents/ @MichaelDePappa

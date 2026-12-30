@@ -2,7 +2,7 @@
 
 [![Factory CI](https://github.com/MichaelDePappa/factory-template/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MichaelDePappa/factory-template/actions/workflows/ci.yml)
 [![Security](https://github.com/MichaelDePappa/factory-template/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/MichaelDePappa/factory-template/actions/workflows/security.yml)
-[MIT license](LICENSE) · [Start a project](https://github.com/MichaelDePappa/factory-template/generate) · [Add to an existing repo](docs/setup.md#adopt-in-an-existing-repository)
+[MIT license](LICENSE) · [Start a protected project](docs/github.md) · [Copy agent shortcuts](docs/shortcuts.md) · [Add to an existing repo](docs/setup.md#adopt-in-an-existing-repository)
 
 Give a coding agent a clear definition of **done**. Require it to check types, lint the code, run real tests and exercise the running product. See exactly what passed before you merge.
 
@@ -26,13 +26,15 @@ Look for four type checks, three linted files, three tests, two live CLI calls a
 
 ## Use it for real
 
-1. Start a **separate** repository with [Use this template](https://github.com/MichaelDePappa/factory-template/generate). For an existing product, use the [non-overwriting installation](docs/setup.md#adopt-in-an-existing-repository) on a branch.
+1. From a trusted factory clone, run `scripts/github create OWNER/REPO` to create a private GitHub repository and request protection on `main`. Check the result and use the printed commands to clone your new project. If you used GitHub’s template button, [apply the rule separately](docs/github.md). For an existing product, use the [non-overwriting installation](docs/setup.md#adopt-in-an-existing-repository) on a branch.
 2. Run `scripts/bootstrap --name my-product --profile web --profile ai`. Choose the [profiles](docs/profiles.md) that apply. There are nine, including CLI, library, automation, finance and commerce.
 3. Give your agent the prompt below. Review the generated project goals, design principles and four [check adapters](docs/setup.md#adapter-contract). Each adapter must run a real tool or user journey. Add runtime and dependency setup to CI.
 4. Run `scripts/bootstrap --activate`, then `scripts/doctor` and `scripts/verify.sh`. Test a failure. Commit the reviewed configuration and run CI on that exact revision.
-5. Replace the sample owners in [CODEOWNERS](.github/CODEOWNERS), set branch protections and configure your deployment checks. Keep the [factory license notice](factory/LICENSE) with reused code. Choose your own project license and update root documents and links.
+5. Replace the sample owners in [CODEOWNERS](.github/CODEOWNERS), verify GitHub enforcement with `scripts/github check OWNER/REPO` from the trusted factory clone and configure your deployment checks. Keep the [factory license notice](factory/LICENSE) with reused code. Choose your own project license and update root documents and links.
 
 ### Give this to your coding agent
+
+[Copy the new project or audit prompt](docs/shortcuts.md) for a text replacement in your preferred assistant. If you already have the files, start here.
 
 > Read AGENTS.md and inspect this repository first. What should a user be able to accomplish, and what failure would hurt them most? Ask me up to five questions only where the answer changes the implementation. For an existing codebase, inventory its checks, data boundaries and release process. Preserve working controls. Write project-specific goals and design principles. Build one small end-to-end flow. Wire type checking, lint, tests and a live local exercise to factory/project.json. Demonstrate that a broken assertion and an empty suite both fail. Fix the deliberately broken fixture, rerun every check, and report the revision, observed outcomes, counts, gaps and rollback plan. Keep production credentials and customer data out of tests. Stop before deployment.
 
@@ -43,7 +45,7 @@ Look for four type checks, three linted files, three tests, two live CLI calls a
 | 0 · Incomplete | Some required evidence is missing or invalid. |
 | 1 · Configured | Setup and local prerequisites pass `scripts/doctor`. |
 | 2 · Working copy | All four application checks pass locally. Uncommitted changes may be present. |
-| 3 · Candidate | `scripts/readiness` also requires a clean tracked checkout and reruns the checks. GitHub CI compares HEAD to the event SHA. |
+| 3 · Candidate | `scripts/readiness` also requires a clean checkout without non-ignored untracked files and reruns the checks. GitHub CI compares HEAD to the event SHA. |
 | 4 · Preflight | Add `--release DIR/manifest.json` with the candidate's profile-specific JUnit reports. |
 | 5 · Deployment | Also supply `--production POST/manifest.json --deployment-id ID` with distinct reports for the actual rollout. |
 

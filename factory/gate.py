@@ -56,8 +56,8 @@ def candidate(root, ci):
     if "GITHUB_ACTIONS" in os.environ or "GITHUB_SHA" in os.environ:
         require(os.environ.get("GITHUB_SHA") == sha, "GITHUB_SHA must match HEAD")
     if ci:
-        dirty = git(root, "status", "--porcelain", "--untracked-files=no", "--ignore-submodules=none")
-        require(not dirty, "CI requires a clean tracked checkout")
+        dirty = git(root, "status", "--porcelain", "--untracked-files=all", "--ignore-submodules=none")
+        require(not dirty, "CI requires a clean checkout with no tracked changes or untracked files")
     return sha
 
 
