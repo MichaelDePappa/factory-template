@@ -35,7 +35,7 @@ A goal with no bar is not a goal yet. Update a goal only when the success condit
 | TODO | TODO | TODO | TODO |
 | TODO | TODO | TODO | TODO |
 
-Add rows until the top user flows are covered. Keep 3 to 5 rows.
+Cover the top three to five user flows. For a library, drive the public API from a clean consumer. For a CLI, run the installed command and check output and exit status.
 
 ## Running the app
 
@@ -47,6 +47,6 @@ Add rows until the top user flows are covered. Keep 3 to 5 rows.
 
 ## Done
 
-Declare done only after live real-app proof. A green compile or cached output does not count. Never weaken a check to pass.
+During setup, build a minimal runnable path and its tests before activation. Declare the workflow complete only after live proof in the running product. A green compile or cached output does not count. Never weaken a check to pass.
 
 If a task does not move a listed goal, do not start it without an explicit non-goal exception.

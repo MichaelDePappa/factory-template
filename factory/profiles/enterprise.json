@@ -1,0 +1,9 @@
+{
+  "id": "enterprise",
+  "when": "Organizations delegate roles, administer workspaces or share infrastructure.",
+  "release": {
+    "isolation": "Attempt cross-organization reads and writes through direct access, search, exports and background jobs. Check revoked roles immediately.",
+    "audit": "Recover a privileged change from a scoped audit log. Deny unauthorized log access.",
+    "data": "Exercise export, deletion and retention boundaries without touching another organization's data."
+  }
+}

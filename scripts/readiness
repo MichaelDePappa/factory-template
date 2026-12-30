@@ -1,0 +1,47 @@
+#!/usr/bin/env python3
+"""Require evidence for each readiness level. Run only on a trusted checkout."""
+import argparse
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+root = Path(__file__).resolve().parents[1]
+os.chdir(root)
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--release", type=Path, metavar="MANIFEST")
+parser.add_argument("--production", type=Path, metavar="MANIFEST")
+parser.add_argument("--deployment-id", help="expected ID from the trusted deployment system")
+args = parser.parse_args()
+if args.production and not args.release:
+    parser.error("production also requires release evidence")
+if args.production and not args.deployment_id:
+    parser.error("--production requires --deployment-id")
+if not args.production and args.deployment_id is not None:
+    parser.error("--deployment-id requires --production")
+
+
+def run(*cmd):
+    subprocess.run(cmd, check=True, env=dict(os.environ, CI="true"))
+
+
+level = 0
+try:
+    run("scripts/doctor")
+    run("scripts/verify.sh")
+    level = 3
+    if args.release:
+        run(sys.executable, "-I", "-B", "factory/policy.py", "--release", str(args.release))
+        level = 4
+    if args.production:
+        if args.production.samefile(args.release):
+            sys.exit("Production requires distinct post-deploy evidence")
+        if args.production.resolve().parent == args.release.resolve().parent:
+            sys.exit("Use separate preflight and post-deploy evidence directories")
+        run(sys.executable, "-I", "-B", "factory/policy.py", "--production", str(args.production),
+            "--deployment-id", args.deployment_id)
+        level = 5
+except (OSError, subprocess.CalledProcessError) as exc:
+    sys.exit(f"Readiness blocked: {exc}")
+finally:
+    print("Verified evidence level", level, "(0 means incomplete, not a release decision)")

@@ -1,58 +1,16 @@
 ---
 name: create-skill
-description: Add or edit skills only from recurring friction. Shift left first. Gate skill edits behind blinded A/B evals and periodic ablation.
+description: Maintain reusable guidance when a repeated mistake survives automation, or a project needs its first concrete goals.
 ---
 
-# Create skill
+# Change the right layer
 
-Skills hold durable judgment. They are not a dumping ground for one-off reminders, style nits, or rules that a linter should enforce.
+Filling the two project guides at kickoff and updating a changed product target are ordinary configuration. Review the diff, run integrity checks, exercise affected journeys and keep a record of why the objective changed. A blank starter has no competing behavior to benchmark.
 
-## When to add or edit
+For new standing rules, identify two instances of the same friction, the decision a future builder would change, and why it will matter in six months. Prefer a single owner or better architecture, then types, actionable lint, then a regression test. Keep operating instructions until the proposed control actually rejects a violation.
 
-Recurring friction means the same class of mistake happened twice. Keep only lessons that still matter in 6 months and change a future decision.
+Try a narrower trigger or shorter existing guide first. Use one directory per guide, single-line name and description fields and a direct link in AGENTS.md. Run the gate on the candidate. Read the rendered instructions and verify all paths.
 
-Edit an existing skill, or fix its trigger, before creating a new one.
+For changes to shared decision policy, freeze representative requests, an unaffected control and scoring criteria. Compare old and new instructions in fresh isolated copies. Prefer a blinded independent evaluator from a different vendor. When unavailable, record that limitation and require independent human or separate-context review with the same cases before adoption. Retain only improvements that pass the control and original criteria. Check for leaked answers and which guides were actually used.
 
-Do not add a skill because a single session felt messy.
-
-## Enforcement order
-
-When a correction repeats, fix it at the highest level that holds:
-
-1. Architecture
-2. Types
-3. Lint, with an error that names the fix
-4. Test
-5. Docs or skill last
-
-Never delete an operational or security prose rule until its code check exists and has failed on a real violation.
-
-## How to write
-
-1. Name the recurring friction in one sentence.
-2. Write the smallest rule that would have prevented it.
-3. Use valid YAML frontmatter with `name` and `description`.
-4. Keep the skill short enough to read before the work starts.
-5. List the skill in `AGENTS.md`.
-
-## Blinded A/B eval
-
-Gate every skill add or edit behind a blinded A/B eval:
-
-1. Freeze the tasks and the pass threshold before running.
-2. Phrase tasks as ordinary user requests, with no eval hint.
-3. Include a control task that should not change, to catch overreaction.
-4. Run A (old skills) and B (new skills) on fresh isolated copies.
-5. Score with a cross-vendor anonymized judge.
-6. Inspect transcripts for leaks and for which files were actually opened.
-7. Keep the edit only if B meets the frozen threshold.
-
-If the eval cannot run, do not land the skill edit.
-
-## Ablation pruning
-
-On a schedule, compare full, reduced, and minimal instructions across fresh runs. Set the deletion threshold before running. Drop dead or duplicate prose cleanly.
-
-- If a rule never changes an outcome, delete it.
-- If a rule duplicates a type, lint, or test, delete the prose.
-- If a skill is unused and the friction is gone, delete the skill.
+Periodically compare full and reduced guidance against the same tasks. Set the removal criterion first. Prune duplicates and unused instructions after confirming the underlying risk is covered.

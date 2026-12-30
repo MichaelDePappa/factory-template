@@ -1,0 +1,8 @@
+{
+  "id": "library",
+  "when": "Other applications import a package or depend on its public API.",
+  "release": {
+    "compatibility": "Run a downstream consumer on the supported runtime range and exercise documented migration paths.",
+    "packaging": "Build the distribution and install it in a clean consumer. Check imports, exported types and the file manifest."
+  }
+}

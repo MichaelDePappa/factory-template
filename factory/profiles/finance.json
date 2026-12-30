@@ -1,0 +1,9 @@
+{
+  "id": "finance",
+  "when": "Financial records, balances or transfers depend on the result.",
+  "release": {
+    "money": "Reconcile totals across currencies, rounding boundaries, duplicate delivery and reversal using exact amounts.",
+    "audit": "Reconstruct a disputed change from actor, time and event records without exposing account credentials.",
+    "data": "Verify account ownership, field-level disclosure and retention boundaries using synthetic records."
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "ai",
+  "when": "A model generates content, chooses actions or classifies inputs.",
+  "release": {
+    "model-safety": "Run a fixed evaluation set including ambiguous input, unsafe output, instruction conflicts and denied tool actions. Check the fallback.",
+    "data": "Check that private records stay within their audience across retrieval, prompts, provider calls, logs and caches.",
+    "cost": "Exercise input, output, retry and tool-call limits. Measure cost per successful task and confirm the budget cutoff."
+  }
+}

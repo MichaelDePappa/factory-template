@@ -9,7 +9,7 @@ The author never reviews their own work. Missing or empty review means no approv
 
 ## Setup
 
-1. The builder finishes the change and runs `scripts/verify.sh`.
+1. The builder runs the app gate or the upstream template self-tests for a factory change.
 2. Give the reviewer a fresh context with only the original task, the diff, `design-principles`, and `project-goals`. Withhold builder chat and justification.
 3. Prefer a different model vendor. Note when only the same vendor was available.
 4. Default to 1 reviewer. Use 2 blinded reviewers for core, risky, or competing changes.
@@ -26,7 +26,7 @@ The reviewer must run base and candidate as a user in its own worktree.
 
 ## What blocks
 
-A blocking finding requires the exact command, the actual output, and the required output. Drop unrun findings.
+Attach the exact safe command, actual output and expected output. For risks involving live data or money use a controlled reproduction. Do not replay harmful operations. Mark missing mandatory evidence as a release hold. Keep untested hypotheses separate.
 
 Block on:
 

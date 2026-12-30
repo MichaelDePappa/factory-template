@@ -1,0 +1,54 @@
+name: Factory maintenance
+on:
+  schedule:
+    - cron: '38 9 * * 2'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      tag: ${{ steps.scan.outputs.tag }}
+      object: ${{ steps.scan.outputs.object }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: scan
+        run: python3 -I -B factory/maintenance.py --online
+  propose:
+    if: needs.inspect.outputs.tag != '' && vars.FACTORY_UPGRADE_PRS == 'true' && github.ref == 'refs/heads/main' && github.repository != 'MichaelDePappa/factory-template'
+    needs: inspect
+    permissions:
+      contents: write
+      pull-requests: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TAG: ${{ needs.inspect.outputs.tag }}
+      RELEASE_OBJECT: ${{ needs.inspect.outputs.object }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Prepare a conflict-checked upgrade with the installed tool
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          upstream="$(mktemp -d)"
+          git clone -q --depth 1 --branch "$TAG" https://github.com/MichaelDePappa/factory-template.git "$upstream"
+          test "$(git -C "$upstream" rev-parse "refs/tags/$TAG")" = "$RELEASE_OBJECT"
+          scripts/upgrade --source "$upstream" --apply
+      - name: Open a draft only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git switch -c "factory/$TAG"
+          git add -A -- factory .agents/skills scripts docs .factory-version .factory-lock.json
+          git -c user.name=github-actions -c user.email=github-actions[bot]@users.noreply.github.com commit -m "Review factory $TAG"
+          gh auth setup-git
+          git push origin "HEAD:refs/heads/factory/$TAG"
+          gh pr create --draft --base main --head "factory/$TAG" --title "Review factory $TAG" --body "Review file changes and run candidate CI independently before merge. No deployment is authorized."

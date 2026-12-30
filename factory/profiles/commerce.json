@@ -1,0 +1,9 @@
+{
+  "id": "commerce",
+  "when": "The product accepts orders, bills customers or manages fulfillment.",
+  "release": {
+    "checkout": "Simulate a decline, timeout, duplicate callback, stock race and refund in a sandbox. Check final order and fulfillment state.",
+    "money": "Recompute totals on the server and reconcile price, discount, tax, currency and refund amounts.",
+    "data": "Deny access to another customer's orders and keep sensitive payment fields out of storage and logs."
+  }
+}

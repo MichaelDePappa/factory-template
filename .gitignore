@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+.netlify/
+dist/
+build/
+coverage/
+.factory-reports/
+*.log
+.DS_Store

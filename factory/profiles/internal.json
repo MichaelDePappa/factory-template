@@ -1,0 +1,9 @@
+{
+  "id": "internal",
+  "when": "Staff operate an internal tool, dashboard or administrative workflow.",
+  "release": {
+    "access": "Exercise a least-privileged account, a revoked session and a restricted bulk action. Check server-side denial.",
+    "audit": "Trace a privileged operation to its actor and scope without recording sensitive payloads.",
+    "data": "Check that views, logs and exports reveal only permitted fields. Verify deletion or expiry."
+  }
+}

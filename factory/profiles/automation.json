@@ -1,0 +1,9 @@
+{
+  "id": "automation",
+  "when": "Jobs, queues, agents or integrations perform unattended work.",
+  "release": {
+    "replay": "Stop mid-batch and replay a duplicate delivery. Verify checkpoints, bounded retries and one intended effect.",
+    "cost": "Exhaust a representative quota and verify backoff, concurrency limits and cancellation before another paid operation.",
+    "data": "Check service identity scope and keep payloads and credentials out of failed-job diagnostics."
+  }
+}
