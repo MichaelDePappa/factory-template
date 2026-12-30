@@ -1,14 +1,22 @@
 # Factory Template
 
-[![Factory CI](https://github.com/MichaelDePappa/factory-template/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MichaelDePappa/factory-template/actions/workflows/ci.yml)
-[![Security](https://github.com/MichaelDePappa/factory-template/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/MichaelDePappa/factory-template/actions/workflows/security.yml)
-[MIT license](LICENSE) · [Start a protected project](docs/github.md) · [Copy agent shortcuts](docs/shortcuts.md) · [Add to an existing repo](docs/setup.md#adopt-in-an-existing-repository)
+Give your AI coding assistant a way to prove a feature works. If you’re building a booking calendar, can two people reserve the same slot? Factory helps your agent turn questions like that into tests it can run after every change.
 
-Give a coding agent a clear definition of **done**. Require it to check types, lint the code, run real tests and exercise the running product. See exactly what passed before you merge.
+**[Open all five copy-ready prompts →](docs/shortcuts.md)**
 
-A new project starts red. It stays red until you describe the product, connect its checks and run them successfully. The badges above describe the reusable template.
+## Start here
 
-## Try it in a minute
+Open an empty folder or your existing project in a coding assistant with file and terminal access. Pick one prompt below. Copy the full text into the chat, then add what you want a user to be able to do.
+
+- [`;factory`](docs/shortcuts.md#start-a-new-project) — Start a new project.
+- [`;factoryaudit`](docs/shortcuts.md#audit-and-repair) — Find and fix problems on a branch.
+- [`;factoryreview`](docs/shortcuts.md#review-only) — Get a second opinion without edits.
+- [`;factoryrelease`](docs/shortcuts.md#check-release-readiness) — Check whether it’s safe to ship.
+- [`;factoryupdate`](docs/shortcuts.md#update-factory) — Upgrade Factory in an existing project.
+
+**Have an app already?** Start with [a read-only review](docs/shortcuts.md#review-only). You can copy the prompts without forking this repository or setting up keyboard shortcuts. If you’re reading a project copy, [get the latest prompts here](https://github.com/MichaelDePappa/factory-template/blob/main/docs/shortcuts.md).
+
+## Try a working example
 
 Use a disposable checkout with Git, a POSIX shell and Python 3.11+. The example needs no API key, account, package install or AI subscription.
 
@@ -24,21 +32,21 @@ python3 factory/examples/temperature/temperature.py 25
 
 Look for four type checks, three linted files, three tests, two live CLI calls and `77.0 F`. Try changing the conversion formula and run verification again. The error should block the result. Read the [small example adapter](factory/examples/temperature/check.py) to see where each count comes from.
 
-## Use it for real
+## Set up a project manually
 
 1. From a trusted factory clone, run `scripts/github create OWNER/REPO` to create a private GitHub repository and request protection on `main`. Check the result and use the printed commands to clone your new project. If you used GitHub’s template button, [apply the rule separately](docs/github.md). For an existing product, use the [non-overwriting installation](docs/setup.md#adopt-in-an-existing-repository) on a branch.
 2. Run `scripts/bootstrap --name my-product --profile web --profile ai`. Choose the [profiles](docs/profiles.md) that apply. There are nine, including CLI, library, automation, finance and commerce.
-3. Give your agent the prompt below. Review the generated project goals, design principles and four [check adapters](docs/setup.md#adapter-contract). Each adapter must run a real tool or user journey. Add runtime and dependency setup to CI.
+3. Use the [new project prompt](docs/shortcuts.md#start-a-new-project) if you want an agent to finish setup. Review the generated project goals, design principles and four [check adapters](docs/setup.md#adapter-contract). Each adapter must run a real tool or user journey. Add runtime and dependency setup to CI.
 4. Run `scripts/bootstrap --activate`, then `scripts/doctor` and `scripts/verify.sh`. Test a failure. Commit the reviewed configuration and run CI on that exact revision.
 5. Replace the sample owners in [CODEOWNERS](.github/CODEOWNERS), verify GitHub enforcement with `scripts/github check OWNER/REPO` from the trusted factory clone and configure your deployment checks. Keep the [factory license notice](factory/LICENSE) with reused code. Choose your own project license and update root documents and links.
 
-### Give this to your coding agent
-
-[Copy the new project or audit prompt](docs/shortcuts.md) for a text replacement in your preferred assistant. If you already have the files, start here.
-
-> Read AGENTS.md and inspect this repository first. What should a user be able to accomplish, and what failure would hurt them most? Ask me up to five questions only where the answer changes the implementation. For an existing codebase, inventory its checks, data boundaries and release process. Preserve working controls. Write project-specific goals and design principles. Build one small end-to-end flow. Wire type checking, lint, tests and a live local exercise to factory/project.json. Demonstrate that a broken assertion and an empty suite both fail. Fix the deliberately broken fixture, rerun every check, and report the revision, observed outcomes, counts, gaps and rollback plan. Keep production credentials and customer data out of tests. Stop before deployment.
-
 ## What a pass means
+
+[![Factory CI](https://github.com/MichaelDePappa/factory-template/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MichaelDePappa/factory-template/actions/workflows/ci.yml)
+[![Security](https://github.com/MichaelDePappa/factory-template/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/MichaelDePappa/factory-template/actions/workflows/security.yml)
+[MIT license](LICENSE)
+
+The badges above cover the template. A new project starts with a failing check until you describe the product, connect its checks and run them successfully.
 
 | Evidence | What you know |
 | --- | --- |
