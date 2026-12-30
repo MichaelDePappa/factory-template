@@ -19,7 +19,9 @@ def self_test():
         for path in ROOT.glob(pattern):
             require(path.relative_to(ROOT).as_posix() in lock["files"], "file missing from inventory")
     suite = unittest.defaultTestLoader.discover(str(ROOT / "factory/tests"))
-    required = {"test_gate", "test_policy", "test_setup", "test_factory"}
+    # Owner tooling belongs to the trusted source, outside installed application files.
+    suite.addTests(unittest.TestLoader().discover(str(ROOT / "tools/tests")))
+    required = {"test_gate", "test_policy", "test_setup", "test_factory", "test_github"}
     modules = {s.__class__.__module__ for m in suite for c in m for s in c}
     require(required <= modules, "missing factory self-test suite")
     # Isolated test fixtures create their own Git histories, distinct from CI.

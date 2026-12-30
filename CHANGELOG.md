@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.1.0
+
+- Added private-by-default GitHub project creation, automatic protection setup and a read-only checker. Setup preserves existing controls and treats unconfirmed enforcement as a failure.
+- Added a warning for unprotected pushes to main, plus [two reusable coding assistant prompts](docs/shortcuts.md).
+- CI and readiness now reject non-ignored untracked files before and during verification. Keep real sources tracked. Put generated reports in ignored output directories.
+- Existing applications can preview the managed upgrade. Review workflows and owner settings separately. See the [GitHub setup guide](docs/github.md).
+
 ## 2.0.0
 
 **Breaking change.** Application verification requires an active, committed state, complete guides and four directly invoked check adapters. Shell fragments, environment activation switches and parsing counts from human output are retired. Existing projects should migrate on a branch, retain previous checks and review the complete diff before activation.

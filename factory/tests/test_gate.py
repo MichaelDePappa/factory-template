@@ -32,6 +32,8 @@ if bad == "missing":
     sys.exit(0)
 if bad == "modify":
     pathlib.Path("AGENTS.md").write_text("updated")
+if bad == "untracked":
+    pathlib.Path("generated.py").write_text("value = 1")
 if bad == "partial":
     del data["failed"]
 if bad and bad.startswith("{"):
@@ -64,6 +66,7 @@ class GateTests(unittest.TestCase):
         self.write("CLAUDE.md", "@AGENTS.md\n")
         self.write("factory/policy.py", "import sys\nassert sys.flags.isolated\n")
         self.write("adapter.py", ADAPTER)
+        self.write(".gitignore", "/trace\n")
         self.write("factory/profiles/web.json", "{}")
         self.index = "".join(f"[{s}](.agents/skills/{s}/SKILL.md)\n" for s in SKILLS)
         self.write("AGENTS.md", self.index)
@@ -150,14 +153,20 @@ class GateTests(unittest.TestCase):
         self.verify(GITHUB_ACTIONS="true", fail="GITHUB_SHA")
         self.verify(GITHUB_ACTIONS="true", GITHUB_SHA="a" * 40, fail="GITHUB_SHA")
         self.verify(GITHUB_ACTIONS="true", GITHUB_SHA=self.sha)
-        self.verify(CI="1", BAD="modify", fail="clean tracked")
-        self.verify(CI="1", fail="clean tracked")
+        self.verify(CI="1", BAD="modify", fail="clean checkout")
+        self.verify(CI="1", fail="clean checkout")
         self.git("add", "AGENTS.md")
-        self.verify(CI="1", fail="clean tracked")
+        self.verify(CI="1", fail="clean checkout")
         shutil.rmtree(self.root / ".git")
         self.verify(fail="Git checkout")
 
+    def test_untracked_output_stops_ci_before_the_next_check(self):
+        output = self.verify(CI="1", BAD="untracked", fail="untracked")
+        self.assertIn("typecheck passed", output)
+        self.assertNotIn("running lint", output)
+
     def test_untracked_state_cannot_activate_a_ci_checkout(self):
+        self.write(".git/info/exclude", "/.factory-state\n")
         self.git("rm", "--cached", "-q", ".factory-state")
         self.git("commit", "-qm", "untrack state")
         self.verify(CI="1", fail="Git checkout")
@@ -175,12 +184,15 @@ class GateTests(unittest.TestCase):
     def test_untracked_ci_inputs_are_rejected(self):
         for filename in ("adapter.py", "factory/profiles/web.json", ".agents/skills/extra/SKILL.md"):
             with self.subTest(filename=filename):
+                self.write(".git/info/exclude", f"/{filename}\n")
                 self.git("rm", "--cached", "-q", filename)
                 self.git("commit", "-qm", "untrack required input")
                 self.verify(CI="1", fail="Git checkout")
+                self.write(".git/info/exclude", "")
                 self.commit()
 
     def test_absolute_path_cannot_bypass_tracked_inputs(self):
+        self.write(".git/info/exclude", "/adapter.py\n")
         self.git("rm", "--cached", "-q", "adapter.py")
         for kind in CHECKS:
             self.project["checks"][kind][2] = str(self.root / "adapter.py")

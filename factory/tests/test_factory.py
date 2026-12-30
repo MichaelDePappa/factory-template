@@ -57,6 +57,21 @@ class PublicCheckout(unittest.TestCase):
         self.commit()
         self.call("scripts/verify.sh", success=False)
 
+    def test_untracked_import_blocks_ci_and_readiness_but_not_local_checks(self):
+        self.call("scripts/bootstrap", "--example", "--activate")
+        adapter = self.root / "factory/examples/temperature/check.py"
+        adapter.write_text(adapter.read_text() + "\nimport demo_helper\n")
+        self.commit()
+        adapter.with_name("demo_helper.py").write_text("value = 1\n")
+        self.call("git", "config", "status.showUntrackedFiles", "no")
+        self.assertIn("verify: ok", self.call("scripts/verify.sh"))
+        ci = self.call("scripts/verify.sh", env=dict(self.env, CI="1"), success=False)
+        self.assertIn("untracked", ci)
+        self.assertNotIn("running typecheck", ci)
+        self.assertIn("level 0", self.call("scripts/readiness", success=False))
+        self.commit()
+        self.assertIn("level 3", self.call("scripts/readiness"))
+
     def test_credential_removed_from_tip_still_blocks_history(self):
         file = self.root / "example.txt"
         file.write_text("code = gh" + "p_" + "A" * 36)
