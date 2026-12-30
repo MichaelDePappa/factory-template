@@ -55,3 +55,7 @@ To prove the initialized gate without flipping the committed flag:
 ```
 FACTORY_INITIALIZED=1 scripts/verify.sh
 ```
+
+## Credits
+
+Built on ideas from [pstack](https://github.com/poteto/plugins/blob/main/pstack/README.md), Lauren Tan's ([@poteto](https://x.com/poteto)) skill pack for coding agents.
