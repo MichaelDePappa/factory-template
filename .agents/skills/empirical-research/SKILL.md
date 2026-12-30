@@ -26,7 +26,7 @@ Skip a long study when the change is a local edit already covered by types, test
 3. Check `project-goals`. If the idea does not serve a listed goal, park it.
 4. Read primary sources: official docs, specs, source, release notes, and measured behavior.
 5. Answer one stated decision with the smallest prototype that can fail. Keep it in a scratch directory and discard it afterward.
-6. When 2 or more plausible designs exist, run 2 blinded builders in separate worktrees with the same brief, then a blinded cross-vendor judge.
+6. For closely matched, costly or irreversible options, compare two isolated prototypes with the same brief and independent scoring. Prefer cross-vendor review when available. Record any limitation. Use one reversible experiment for smaller decisions.
 7. Commit to a build only after the claim survives, or after the remaining risk is named and accepted against the goals.
 
 ## Failed fixes

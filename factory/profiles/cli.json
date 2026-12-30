@@ -1,0 +1,8 @@
+{
+  "id": "cli",
+  "when": "People or scripts invoke a command-line interface.",
+  "release": {
+    "cli-contract": "Check help, exit status, stdout, stderr and machine-readable output in interactive and non-interactive runs.",
+    "compatibility": "Exercise supported platforms, paths with spaces, missing permissions and interrupted writes in a temporary directory."
+  }
+}

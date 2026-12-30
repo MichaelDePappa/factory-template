@@ -1,0 +1,8 @@
+# Downstream owners: replace these entries with reviewers with write access.
+# Do this before requiring code owner approvals. This file grants no access.
+# Do not require a solo contributor to approve their own pull request.
+/.github/ @MichaelDePappa
+/factory/ @MichaelDePappa
+/scripts/ @MichaelDePappa
+/.factory* @MichaelDePappa
+/.agents/ @MichaelDePappa

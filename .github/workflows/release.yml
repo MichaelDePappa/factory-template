@@ -1,0 +1,42 @@
+name: Release preflight
+on:
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: Full reviewed commit SHA on main
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Require the reviewed candidate
+        env:
+          EXPECTED: ${{ inputs.expected_sha }}
+        run: |
+          test "$GITHUB_REF" = refs/heads/main
+          test "$GITHUB_SHA" = "$EXPECTED"
+          test "$(git rev-parse HEAD)" = "$EXPECTED"
+      - run: python3 -I -B factory/security.py --history
+      - run: python3 -I -B factory/ci.py
+      - name: Require an application-specific trusted evidence source
+        if: github.repository != 'MichaelDePappa/factory-template'
+        run: |
+          python3 -I -B factory/policy.py --requirements
+          test -x scripts/collect-release-evidence || {
+            echo "::error::Add an approved scripts/collect-release-evidence adapter before release."
+            exit 1
+          }
+          out="$(mktemp -d)"
+          scripts/collect-release-evidence "$GITHUB_SHA" "$out"
+          scripts/readiness --release "$out/manifest.json"

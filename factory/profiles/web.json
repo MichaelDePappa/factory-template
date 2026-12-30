@@ -1,0 +1,11 @@
+{
+  "id": "web",
+  "when": "People use a browser or an embedded web view.",
+  "release": {
+    "ux": "Complete the main journey on small and large screens. Exercise empty, loading, failure and retry states without losing input.",
+    "accessibility": "Drive the main journey with a keyboard. Check focus order, accessible names, error announcements and contrast.",
+    "data": "Inspect browser storage, URLs, telemetry and cached responses for unintended collection or disclosure across sessions.",
+    "uploads": "Reject oversized or mismatched content and prevent unauthorized reads. If uploads are absent, test that the deployed origin rejects unexpected writes.",
+    "performance": "Measure a representative page against the project's loading and interaction budgets on a constrained connection."
+  }
+}
